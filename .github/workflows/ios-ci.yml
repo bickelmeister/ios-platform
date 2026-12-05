@@ -53,7 +53,8 @@ jobs:
     # Draft-PRs sind noch nicht review-bereit; der teure test-Job hängt via
     # needs an diesem Job und wird bei Skip automatisch mitübersprungen.
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    # Das SwiftLint-Binary für Linux benötigt libxml2.so.2 aus Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
