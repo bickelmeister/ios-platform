@@ -88,7 +88,7 @@ jobs:
     runs-on: ${{ inputs.runs-on }}
     environment: ${{ inputs.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Buildnummer validieren
         env:
@@ -164,7 +164,7 @@ jobs:
       # Xcode Organizer gebraucht.
       - name: Build-Artefakte hochladen
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ inputs.scheme }}-build-${{ inputs.build-number }}
           path: |
