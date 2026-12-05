@@ -162,7 +162,12 @@ jobs:
       xcode-version: ${{ inputs.xcode-version }}
       runs-on: ${{ inputs.runs-on }}
       environment: ${{ inputs.environment }}
-    secrets: inherit
+    secrets:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      MATCH_GIT_TOKEN: ${{ secrets.MATCH_GIT_TOKEN }}
 
   mark-success:
     name: testflight-last setzen
