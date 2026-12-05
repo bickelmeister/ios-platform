@@ -56,7 +56,7 @@ jobs:
     # Das SwiftLint-Binary für Linux benötigt libxml2.so.2 aus Ubuntu 24.04.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       # Läuft auf ubuntu statt auf macOS: SwiftLint braucht keinen Simulator und
       # der Runner ist deutlich günstiger. Ein Fehler hier verhindert den teuren
@@ -83,7 +83,7 @@ jobs:
     needs: lint
     runs-on: ${{ inputs.runs-on }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Xcode auswählen
         uses: maxim-lobanov/setup-xcode@v1
@@ -91,7 +91,7 @@ jobs:
           xcode-version: ${{ inputs.xcode-version }}
 
       - name: DerivedData cachen
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ~/Library/Developer/Xcode/DerivedData
           key: derived-data-${{ runner.os }}-${{ hashFiles(format('{0}/project.pbxproj', inputs.project)) }}
@@ -129,7 +129,7 @@ jobs:
 
       - name: Testergebnisse bei Fehlschlag hochladen
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: test-results-${{ inputs.scheme }}
           path: TestResults.xcresult

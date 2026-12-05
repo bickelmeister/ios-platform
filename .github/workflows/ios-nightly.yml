@@ -78,7 +78,7 @@ jobs:
       should-build: ${{ steps.check.outputs.should_build }}
       head-sha: ${{ steps.check.outputs.head_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -111,7 +111,7 @@ jobs:
       build-number: ${{ steps.reserve.outputs.build_number }}
       marketing-version: ${{ steps.mv.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -176,7 +176,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Erfolgs-Marker auf diesen Commit verschieben
         env:
